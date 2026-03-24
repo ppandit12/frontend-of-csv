@@ -8,7 +8,6 @@ import { normalizeData, isValidJson } from './utils/jsonUtils';
 
 const App: React.FC = () => {
   const [jsonData, setJsonData] = useState<string>('');
-  const [parsedData, setParsedData] = useState<any[]>([]);
   const [normalizedData, setNormalizedData] = useState<any[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -27,7 +26,6 @@ const App: React.FC = () => {
   const handleJsonChange = (value: string) => {
     setJsonData(value);
     if (!value.trim()) {
-      setParsedData([]);
       setNormalizedData([]);
       setError(null);
       return;
@@ -37,7 +35,6 @@ const App: React.FC = () => {
       try {
         const parsed = JSON.parse(value);
         const dataArray = Array.isArray(parsed) ? parsed : [parsed];
-        setParsedData(dataArray);
         setError(null);
         
         // Normalize and flatten
